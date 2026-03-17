@@ -1,0 +1,27 @@
+<h2>Your Booking History</h2>
+
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Service</th>
+        <th>Date</th>
+        <th>Address</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="b:${list}">
+        <td th:text="${b.name}"></td>
+        <td th:text="${b.phone}"></td>
+        <td th:text="${b.service}"></td>
+        <td th:text="${b.date}"></td>
+        <td th:text="${b.address}"></td>
+
+        <td>
+            <a th:href="@{'/delete/'+${b.id}}">Cancel</a>
+        </td>
+
+    </tr>
+
+</table>
